@@ -95,7 +95,7 @@ export function SignUpForm() {
         {pending ? "Criando sua conta..." : "Criar minha conta"}
       </button>
 
-      <p className="text-center text-sm text-zinc-500">Já tem uma conta? <span className="font-medium text-zinc-200">Login em breve</span></p>
+      <p className="text-center text-sm text-zinc-500">Já tem uma conta? <Link href="/login" className="font-medium text-zinc-200 hover:text-white">Entrar</Link></p>
     </form>
   );
 }

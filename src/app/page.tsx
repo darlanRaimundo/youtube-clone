@@ -1,3 +1,7 @@
+import { createClient } from "@/lib/supabase/server";
+
+import { signOut } from "./auth/actions";
+
 const categories = ["Tudo", "Música", "Games", "Tecnologia", "Ao vivo", "Design"];
 
 const videos = [
@@ -35,7 +39,18 @@ function Icon({ path, className = "size-5" }: { path: string; className?: string
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user
+    ? await supabase
+        .from("profiles")
+        .select("display_name, username")
+        .eq("id", user.id)
+        .maybeSingle()
+    : { data: null };
+  const displayName = profile?.display_name ?? user?.email?.split("@")[0] ?? "Criador";
+
   return (
     <div className="min-h-screen bg-[#08090b] text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-white/8 bg-[#08090b]/90 backdrop-blur-xl">
@@ -61,7 +76,25 @@ export default function Home() {
           <button className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
             <Icon path="M12 5v14M5 12h14" className="size-4" /> Criar
           </button>
-          <a href="/cadastro" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Criar conta</a>
+          {user ? (
+            <div className="flex items-center gap-3">
+              <div className="hidden text-right lg:block">
+                <p className="max-w-32 truncate text-sm font-medium text-zinc-200">{displayName}</p>
+                {profile?.username && <p className="max-w-32 truncate text-xs text-zinc-600">@{profile.username}</p>}
+              </div>
+              <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-red-500 to-fuchsia-700 text-sm font-bold text-white ring-2 ring-white/10" aria-hidden="true">
+                {displayName.charAt(0).toUpperCase()}
+              </span>
+              <form action={signOut}>
+                <button type="submit" className="text-sm font-medium text-zinc-500 transition hover:text-white">Sair</button>
+              </form>
+            </div>
+          ) : (
+            <>
+              <a href="/login" className="hidden text-sm font-medium text-zinc-300 transition hover:text-white sm:block">Entrar</a>
+              <a href="/cadastro" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Criar conta</a>
+            </>
+          )}
         </div>
       </header>
 
