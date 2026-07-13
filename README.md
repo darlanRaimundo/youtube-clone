@@ -22,6 +22,14 @@ npm run dev
 
 Preencha `.env.local` com a URL e a chave publicável disponíveis em **Supabase > Project Settings > API**. Depois, aplique `supabase/migrations/20260713000000_initial_schema.sql` pelo SQL Editor do Supabase.
 
+Para confirmação de cadastro funcionar com SSR, em **Authentication > Email Templates > Confirm signup**, use este destino no link:
+
+```html
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email
+```
+
+Em **Authentication > URL Configuration**, configure `http://localhost:3000` durante o desenvolvimento e adicione a URL de produção quando fizer o deploy.
+
 ## Estrutura inicial
 
 ```text

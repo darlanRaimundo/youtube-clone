@@ -61,7 +61,7 @@ export default function Home() {
           <button className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
             <Icon path="M12 5v14M5 12h14" className="size-4" /> Criar
           </button>
-          <button className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Entrar</button>
+          <a href="/cadastro" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Criar conta</a>
         </div>
       </header>
 
