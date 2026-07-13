@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Streamly
 
-## Getting Started
+Clone de uma plataforma de vídeos criado como projeto de portfólio. Usuários poderão criar uma conta, publicar vídeos, assistir, curtir, comentar e acompanhar canais.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4
+- Supabase Auth, PostgreSQL, Row Level Security e Storage
+- ESLint
+- Deploy planejado: Vercel + Supabase Cloud
+
+## Executar localmente
+
+Requisitos: Node.js 20.9 ou mais recente e um projeto no Supabase.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Preencha `.env.local` com a URL e a chave publicável disponíveis em **Supabase > Project Settings > API**. Depois, aplique `supabase/migrations/20260713000000_initial_schema.sql` pelo SQL Editor do Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura inicial
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+src/app/                 páginas e rotas da aplicação
+src/lib/supabase/        clientes browser/server e sessão
+supabase/migrations/     schema, políticas RLS e buckets
+docs/                    decisões e planejamento
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev`: servidor local
+- `npm run build`: build de produção
+- `npm run lint`: análise estática
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Próximas fases
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O escopo, as decisões técnicas e a ordem de implementação estão em [`docs/ROADMAP.md`](docs/ROADMAP.md).
