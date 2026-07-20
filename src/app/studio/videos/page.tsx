@@ -13,9 +13,9 @@ function formatDate(value: string) {
 export default async function MyVideosPage({
   searchParams,
 }: {
-  searchParams: Promise<{ enviado?: string }>;
+  searchParams: Promise<{ enviado?: string; apagado?: string; limpeza?: string }>;
 }) {
-  const { enviado } = await searchParams;
+  const { enviado, apagado, limpeza } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/studio/videos");
@@ -40,6 +40,8 @@ export default async function MyVideosPage({
         </div>
 
         {enviado === "1" && <p role="status" className="mt-7 rounded-2xl border border-emerald-400/15 bg-emerald-500/8 px-5 py-4 text-sm text-emerald-300">Vídeo publicado com sucesso.</p>}
+        {apagado === "1" && limpeza !== "pendente" && <p role="status" className="mt-7 rounded-2xl border border-emerald-400/15 bg-emerald-500/8 px-5 py-4 text-sm text-emerald-300">Vídeo apagado com sucesso.</p>}
+        {apagado === "1" && limpeza === "pendente" && <p role="status" className="mt-7 rounded-2xl border border-amber-400/15 bg-amber-500/8 px-5 py-4 text-sm text-amber-200">O vídeo foi removido do canal, mas alguns arquivos ainda precisam ser limpos do Storage.</p>}
         {error && <p role="alert" className="mt-7 rounded-2xl border border-red-400/15 bg-red-500/8 px-5 py-4 text-sm text-red-300">Não foi possível carregar seus vídeos.</p>}
 
         {!error && videos?.length === 0 ? (

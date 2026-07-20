@@ -4,6 +4,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { DeleteVideoButton } from "./delete-video-button";
+
 export const metadata: Metadata = { title: "Visualizar vídeo" };
 
 function formatDate(value: string) {
@@ -83,7 +85,10 @@ export default async function StudioVideoPage({
             </div>
           </div>
 
-          <Link href="/studio/videos/novo" className="h-fit rounded-full border border-white/10 px-5 py-3 text-center text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Publicar outro vídeo</Link>
+          <div className="flex h-fit flex-col gap-3">
+            <Link href="/studio/videos/novo" className="rounded-full border border-white/10 px-5 py-3 text-center text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Publicar outro vídeo</Link>
+            <DeleteVideoButton videoId={video.id} title={video.title} />
+          </div>
         </section>
       </div>
     </main>
