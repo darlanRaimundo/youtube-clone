@@ -73,9 +73,9 @@ export default async function Home() {
               <Icon path="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" className="size-4" />
             </button>
           </div>
-          <button className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
+          <a href="/studio/videos/novo" className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
             <Icon path="M12 5v14M5 12h14" className="size-4" /> Criar
-          </button>
+          </a>
           {user ? (
             <div className="flex items-center gap-3">
               <div className="hidden text-right lg:block">

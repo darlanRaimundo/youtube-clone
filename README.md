@@ -30,6 +30,8 @@ Para confirmação de cadastro funcionar com SSR, em **Authentication > Email Te
 
 Em **Authentication > URL Configuration**, configure `http://localhost:3000` durante o desenvolvimento e adicione a URL de produção quando fizer o deploy.
 
+Para vídeos de até 500 MB, confirme também em **Storage > Settings** que o limite global de arquivos é igual ou superior a 500 MB. O bucket `videos` já recebe o limite e os tipos permitidos pela migration inicial.
+
 ## Estrutura inicial
 
 ```text

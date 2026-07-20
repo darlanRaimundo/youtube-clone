@@ -23,7 +23,7 @@ Uma plataforma em que visitantes assistem a vídeos públicos e pessoas autentic
 
 1. **Fundação** — projeto, design inicial, Supabase SSR, schema, RLS e buckets.
 2. **Autenticação** — cadastro, login, callback, logout e edição do canal.
-3. **Publicação** — formulário, upload com progresso, capa, validação e tela “Meus vídeos”.
+3. **Publicação** — concluído: formulário protegido, upload TUS retomável com progresso, capa, validação, rollback e tela “Meus vídeos”.
 4. **Consumo** — feed real, busca, página do vídeo, player e contagem de visualizações.
 5. **Comunidade** — curtidas, comentários, inscrições e páginas de canal.
 6. **Qualidade** — testes, acessibilidade, estados de erro/loading, SEO e observabilidade.
