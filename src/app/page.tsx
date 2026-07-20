@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { createClient } from "@/lib/supabase/server";
 
 import { signOut } from "./auth/actions";
@@ -58,12 +60,12 @@ export default async function Home() {
           <button className="rounded-full p-2 text-zinc-400 transition hover:bg-white/8 hover:text-white" aria-label="Abrir menu">
             <Icon path="M4 7h16M4 12h16M4 17h16" />
           </button>
-          <a href="#" className="flex items-center gap-2 font-bold tracking-tight">
+          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
             <span className="grid size-9 place-items-center rounded-xl bg-red-600 shadow-lg shadow-red-600/20">
               <svg viewBox="0 0 24 24" className="size-5 fill-white" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>
             </span>
             <span className="text-lg">Streamly</span>
-          </a>
+          </Link>
           <div className="mx-auto hidden w-full max-w-xl items-center md:flex">
             <label className="flex h-11 flex-1 items-center gap-3 rounded-l-full border border-white/10 bg-white/[0.035] px-5 focus-within:border-red-500/60">
               <Icon path="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" className="size-4 text-zinc-500" />
@@ -73,9 +75,9 @@ export default async function Home() {
               <Icon path="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" className="size-4" />
             </button>
           </div>
-          <a href="/studio/videos/novo" className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
+          <Link href="/studio/videos/novo" className="ml-auto hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium transition hover:bg-white/8 sm:flex md:ml-0">
             <Icon path="M12 5v14M5 12h14" className="size-4" /> Criar
-          </a>
+          </Link>
           {user ? (
             <div className="flex items-center gap-3">
               <div className="hidden text-right lg:block">
@@ -91,8 +93,8 @@ export default async function Home() {
             </div>
           ) : (
             <>
-              <a href="/login" className="hidden text-sm font-medium text-zinc-300 transition hover:text-white sm:block">Entrar</a>
-              <a href="/cadastro" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Criar conta</a>
+              <Link href="/login" className="hidden text-sm font-medium text-zinc-300 transition hover:text-white sm:block">Entrar</Link>
+              <Link href="/cadastro" className="rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">Criar conta</Link>
             </>
           )}
         </div>

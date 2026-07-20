@@ -53,10 +53,15 @@ export default async function MyVideosPage({
                 ? supabase.storage.from("thumbnails").getPublicUrl(video.thumbnail_path).data.publicUrl
                 : null;
               return (
-                <article key={video.id} className="overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03]">
-                  <div className="grid aspect-video place-items-center bg-gradient-to-br from-zinc-800 to-zinc-950 bg-cover bg-center" style={thumbnailUrl ? { backgroundImage: `linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.25)),url(${thumbnailUrl})` } : undefined}>{!thumbnailUrl && <svg viewBox="0 0 24 24" className="size-10 text-zinc-700" fill="none"><path d="m9 8 7 4-7 4V8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>}</div>
-                  <div className="p-4"><h2 className="line-clamp-2 font-semibold leading-snug">{video.title}</h2><div className="mt-3 flex flex-wrap gap-2 text-xs"><span className={`rounded-full px-2.5 py-1 ${video.is_public ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-300"}`}>{video.is_public ? "Público" : "Privado"}</span><span className="rounded-full bg-white/5 px-2.5 py-1 text-zinc-500">{video.view_count} visualizações</span></div><p className="mt-3 text-xs text-zinc-600">Publicado em {formatDate(video.created_at)}</p></div>
-                </article>
+                <Link key={video.id} href={`/studio/videos/${video.id}`} className="group overflow-hidden rounded-2xl border border-white/8 bg-white/[0.03] transition hover:-translate-y-0.5 hover:border-white/15 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+                  <article>
+                    <div className="relative grid aspect-video place-items-center bg-gradient-to-br from-zinc-800 to-zinc-950 bg-cover bg-center" style={thumbnailUrl ? { backgroundImage: `linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.25)),url(${thumbnailUrl})` } : undefined}>
+                      {!thumbnailUrl && <svg viewBox="0 0 24 24" className="size-10 text-zinc-700" fill="none"><path d="m9 8 7 4-7 4V8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>}
+                      <span className="absolute grid size-12 place-items-center rounded-full bg-black/65 text-white opacity-0 shadow-xl backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100"><svg viewBox="0 0 24 24" className="ml-0.5 size-6 fill-current"><path d="m9 7 8 5-8 5V7Z" /></svg></span>
+                    </div>
+                    <div className="p-4"><h2 className="line-clamp-2 font-semibold leading-snug group-hover:text-red-300">{video.title}</h2><div className="mt-3 flex flex-wrap gap-2 text-xs"><span className={`rounded-full px-2.5 py-1 ${video.is_public ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-300"}`}>{video.is_public ? "Público" : "Privado"}</span><span className="rounded-full bg-white/5 px-2.5 py-1 text-zinc-500">{video.view_count} visualizações</span></div><div className="mt-3 flex items-center justify-between gap-3"><p className="text-xs text-zinc-600">Publicado em {formatDate(video.created_at)}</p><span className="text-xs font-medium text-zinc-400 group-hover:text-white">Assistir →</span></div></div>
+                  </article>
+                </Link>
               );
             })}
           </section>
