@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
 import { signOut } from "./auth/actions";
+import { HomeMenu } from "./home-menu";
 
 const categories = ["Tudo", "Música", "Games", "Tecnologia", "Ao vivo", "Design"];
 
@@ -57,9 +58,7 @@ export default async function Home() {
     <div className="min-h-screen bg-[#08090b] text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-white/8 bg-[#08090b]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-7xl items-center gap-5 px-5 lg:px-8">
-          <button className="rounded-full p-2 text-zinc-400 transition hover:bg-white/8 hover:text-white" aria-label="Abrir menu">
-            <Icon path="M4 7h16M4 12h16M4 17h16" />
-          </button>
+          <HomeMenu authenticated={Boolean(user)} />
           <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
             <span className="grid size-9 place-items-center rounded-xl bg-red-600 shadow-lg shadow-red-600/20">
               <svg viewBox="0 0 24 24" className="size-5 fill-white" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>
@@ -110,9 +109,9 @@ export default async function Home() {
             <span className="mb-5 inline-flex rounded-full border border-red-400/25 bg-red-500/10 px-3 py-1 text-xs font-semibold tracking-widest text-red-300">DESCUBRA. CRIE. COMPARTILHE.</span>
             <h1 className="text-balance text-4xl font-bold leading-[1.08] tracking-[-0.04em] sm:text-6xl">Vídeos que merecem ser descobertos.</h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">Assista ao que você ama e compartilhe suas ideias com uma comunidade feita para criadores.</p>
-            <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-semibold shadow-lg shadow-red-900/30 transition hover:bg-red-500">
+            <Link href="#destaques" className="mt-8 inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-semibold shadow-lg shadow-red-900/30 transition hover:bg-red-500">
               Começar a explorar <Icon path="m9 18 6-6-6-6" className="size-4 rotate-90" />
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -124,7 +123,7 @@ export default async function Home() {
           ))}
         </nav>
 
-        <section className="mt-9">
+        <section id="destaques" className="mt-9 scroll-mt-28">
           <div className="mb-5 flex items-end justify-between">
             <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-400">Em alta agora</p><h2 className="mt-1 text-2xl font-bold tracking-tight">Vídeos em destaque</h2></div>
             <button className="text-sm font-medium text-zinc-400 hover:text-white">Ver todos</button>
